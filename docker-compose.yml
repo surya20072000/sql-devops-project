@@ -1,0 +1,17 @@
+services:
+
+  mysql:  
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: usersdb 
+    ports:
+      - "3306:3306"
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mysql
+
+
